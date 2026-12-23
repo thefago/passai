@@ -1,0 +1,36 @@
+/* SysGo.IT Design-Tokens – wortgleich aus den Markenvorgaben 1.1, Abschnitt 4.4. Nicht von Hand ändern. */
+:root {
+  /* Markenfarben */
+  --sg-rot:#B61D1B; --sg-dunkelorange:#C3540B; --sg-orange:#E66A23; --sg-nachtblau:#15222E; --sg-stahlblau:#3A5E80;
+  --sg-grau:#565B61; --sg-hellgrau:#DBDEE2; --sg-nebelblau:#F2F6FB; --sg-weiss:#FFFFFF;
+  /* Stufen 50–900 (600 = Markenfarbe, Blau 900 = Nachtblau) */
+  --sg-rot-50:#FFF3F1; --sg-rot-100:#FFE4E0; --sg-rot-200:#FFCBC4; --sg-rot-300:#FFA195; --sg-rot-400:#F47063; --sg-rot-500:#D73933; --sg-rot-600:#B61D1B; --sg-rot-700:#941917; --sg-rot-800:#711513; --sg-rot-900:#4E110E;
+  --sg-orange-50:#FFF4EF; --sg-orange-100:#FFE7DD; --sg-orange-200:#FFD1BC; --sg-orange-300:#FEB18D; --sg-orange-400:#FC884E; --sg-orange-500:#E66A23; --sg-orange-600:#C3540B; --sg-orange-700:#9B4208; --sg-orange-800:#773105; --sg-orange-900:#532308;
+  --sg-blau-50:#F2F6FB; --sg-blau-100:#E3ECF6; --sg-blau-200:#CBDBEB; --sg-blau-300:#A9C1D8; --sg-blau-400:#7F9FBE; --sg-blau-500:#577DA1; --sg-blau-600:#3A5E80; --sg-blau-700:#294661; --sg-blau-800:#1E3142; --sg-blau-900:#15222E;
+  --sg-grau-50:#F5F7F9; --sg-grau-100:#EBEDEF; --sg-grau-200:#DBDEE2; --sg-grau-300:#C3C8CC; --sg-grau-400:#9DA2A8; --sg-grau-500:#787E84; --sg-grau-600:#565B61; --sg-grau-700:#404449; --sg-grau-800:#2C2F34; --sg-grau-900:#1B1E22;
+  /* Status */
+  --sg-erfolg:#12773D; --sg-warnung:#EDB333; --sg-fehler:#B61D1B; --sg-info:#3A5E80;
+  --sg-erfolg-flaeche:#E0F7E5; --sg-warnung-flaeche:#FFF1D0; --sg-fehler-flaeche:#FFF3F1; --sg-info-flaeche:#F2F6FB;
+  /* Rollen (hell) */
+  --sg-bg:#FFFFFF; --sg-flaeche:#F2F6FB; --sg-linie:#DBDEE2; --sg-text:#15222E; --sg-text-neben:#565B61;
+  --sg-primaer:#B61D1B; --sg-primaer-hover:#941917; --sg-primaer-text:#FFFFFF; --sg-akzent:#B61D1B; --sg-link:#3A5E80; --sg-fokus:#3A5E80;
+  /* Schrift */
+  --sg-font-titel:"Nunito","Nunito Sans","Segoe UI",system-ui,sans-serif;
+  --sg-font-text:"Nunito Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --sg-font-mono:"JetBrains Mono","Cascadia Mono",Consolas,Menlo,monospace;
+  /* Form */
+  --sg-radius-s:6px; --sg-radius-m:12px; --sg-radius-l:16px; --sg-radius-kachel:22%; --sg-linie-b:1.5px;
+  --sg-abstand-1:4px; --sg-abstand-2:8px; --sg-abstand-3:12px; --sg-abstand-4:16px; --sg-abstand-6:24px; --sg-abstand-8:32px; --sg-abstand-12:48px; --sg-abstand-16:64px;
+  --sg-schatten:0 1px 2px rgba(21,34,46,.06), 0 8px 24px rgba(21,34,46,.10);
+  --sg-verlauf:linear-gradient(135deg,#B61D1B 0%,#E66A23 100%);
+  --sg-verlauf-nacht:linear-gradient(90deg,#565B61 30%,#15222E 72%);
+  --sg-schleier:rgba(21,34,46,.70);   /* Nachtblau-Schleier, nur über einem Foto in Graustufen */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sg-bg:#15222E; --sg-flaeche:#1E3142; --sg-linie:#294661; --sg-text:#F2F6FB; --sg-text-neben:#A9C1D8;
+    --sg-primaer:#D73933; --sg-primaer-hover:#F47063; --sg-akzent:#E66A23; --sg-link:#FC884E; --sg-fokus:#A9C1D8;
+    --sg-erfolg:#62D286; --sg-warnung:#EDB333; --sg-fehler:#F47063; --sg-info:#A9C1D8;
+    --sg-erfolg-flaeche:#173A2A; --sg-warnung-flaeche:#3D3010; --sg-fehler-flaeche:#3F1A19; --sg-info-flaeche:#1E3142;
+  }
+}

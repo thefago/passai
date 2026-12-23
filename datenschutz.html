@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SysGo.IT PassAI – Datenschutzerklärung</title>
+  <meta name="description" content="Wie SysGo.IT PassAI mit deinen Daten umgeht, auch mit Daten aus Google Drive.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#15222E">
+  <link rel="icon" href="assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="SysGo.IT PassAI – Startseite">
+        <img class="hell" src="assets/sysgo-it_logo-quer_farbe.svg" alt="SysGo.IT" width="175" height="40">
+        <img class="dunkel" src="assets/sysgo-it_logo-quer_dunkel.svg" alt="SysGo.IT" width="175" height="40">
+      </a>
+      <nav class="menue" aria-label="Hauptmenü">
+        <a href="./#so-funktioniert-es">So funktioniert es</a>
+        <a href="./#google-drive">Google Drive</a>
+        <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="abschnitt">
+    <div class="wrap text">
+      <p class="sg-etikett">Datenschutz</p>
+      <h1>Datenschutzerklärung für SysGo.IT PassAI</h1>
+      <p class="neben">Stand: 23.12.2026</p>
+
+      <h2>Kurz gesagt</h2>
+      <ul class="sg-liste">
+        <li>PassAI ist ein Programm, das auf deinem Computer läuft. Deine Zugangsdaten bleiben verschlüsselt bei dir.</li>
+        <li>SysGo.IT betreibt keinen Server für PassAI und bekommt keine Daten von dir – weder Zugangsdaten noch Protokolle noch Daten aus Google.</li>
+        <li>Google Drive verwendet PassAI nur, wenn du es einschaltest. Dann sieht PassAI dort nur die Dateien, die es selbst angelegt hat.</li>
+      </ul>
+
+      <h2>Verantwortlich</h2>
+      <!-- Anschrift und E-Mail-Adresse von SysGo.IT hier eintragen (statt «…»). -->
+      <p>SysGo.IT<br>«…»<br>E-Mail: «…»</p>
+
+      <h2>Was PassAI auf deinem Computer speichert</h2>
+      <ul class="sg-liste">
+        <li>Den Tresor mit deinen Einträgen, Gruppen, Freigaben und Einstellungen – verschlüsselt mit deinem Hauptpasswort.</li>
+        <li>Ein Protokoll, wann welches KI-Programm welchen Eintrag verwendet hat – ebenfalls verschlüsselt.</li>
+        <li>Datensicherungen (Backups) des Tresors.</li>
+        <li>Im Schlüsselbund von Windows oder Linux: die Zugangsschlüssel der Freigaben und, wenn du es einschaltest, einen Geräteschlüssel und den Anmeldeschlüssel für Google Drive.</li>
+      </ul>
+      <p>Diese Daten verlassen deinen Computer nicht, außer du schaltest Google Drive ein oder gibst einen Export selbst weiter.</p>
+
+      <h2>Google Drive</h2>
+      <p>Wenn du den Tresor auf Google Drive ablegst, meldest du dich in deinem Browser bei Google an und erlaubst PassAI den Zugriff. Dabei gilt:</p>
+      <ul class="sg-liste">
+        <li><strong>Welcher Zugriff:</strong> PassAI fragt nur das Recht <code>drive.file</code> an. Damit sieht und ändert es nur Dateien, die es selbst angelegt hat. Deine übrigen Dateien in Google Drive kann PassAI nicht lesen.</li>
+        <li><strong>Welche Daten:</strong> ein Ordner „SysGo.IT PassAI“ mit der verschlüsselten Tresordatei und einem verschlüsselten Protokoll je Computer. In den Dateieigenschaften des Protokolls steht der Name des Computers, damit die Protokolle aller Computer zusammen angezeigt werden können.</li>
+        <li><strong>Wozu:</strong> nur damit deine Computer denselben Tresor verwenden. PassAI nutzt die Daten für nichts anderes – keine Werbung, keine Auswertung, kein Training von KI-Modellen.</li>
+        <li><strong>Wer sie bekommt:</strong> niemand außer dir. Dein Computer spricht direkt mit Google; SysGo.IT und Dritte erhalten nichts. Google speichert die verschlüsselten Dateien in deinem Konto; es gilt die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</li>
+        <li><strong>Anmeldeschlüssel:</strong> Den Schlüssel, mit dem PassAI bei Google angemeldet bleibt, legt PassAI nur im Schlüsselbund deines Computers ab.</li>
+      </ul>
+      <p>Die Nutzung und Weitergabe von Informationen, die PassAI über Google-APIs erhält, hält sich an die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).</p>
+
+      <h2>Zugriff beenden und Daten löschen</h2>
+      <ul class="sg-liste">
+        <li>In PassAI unter „Einstellungen → Speicherort → Wieder nur auf diesem Computer“: PassAI holt den neuesten Stand auf deinen Computer und gibt die Anmeldung bei Google zurück.</li>
+        <li>In deinem Google-Konto unter <a href="https://myaccount.google.com/connections">Verbindungen zu Drittanbieter-Apps und -Diensten</a> entziehst du PassAI den Zugriff.</li>
+        <li>Den Ordner „SysGo.IT PassAI“ löschst du in Google Drive wie jeden anderen Ordner.</li>
+        <li>Auf deinem Computer löschst du den Datenordner von PassAI.</li>
+      </ul>
+
+      <h2>Diese Webseite</h2>
+      <p>Die Seite liegt bei GitHub Pages. Beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse; dazu gilt die <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>. Wir setzen keine Cookies, keine Analyse und keine Schriften von fremden Servern ein.</p>
+
+      <h2>Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Da SysGo.IT über PassAI keine Daten von dir erhält, liegen bei uns in der Regel keine Daten vor, die wir dir zeigen oder löschen könnten. Schreib uns trotzdem gern – die Adresse steht oben.</p>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <div class="wrap">
+      <span>SysGo.IT PassAI · ein Programm von SysGo.IT</span>
+      <a href="./">Startseite</a>
+    </div>
+  </footer>
+</body>
+</html>
