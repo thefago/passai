@@ -23,8 +23,8 @@ set -eu
 # ausführt: Reißt der Download mittendrin ab, passiert nichts.
 {
 QUELLE="https://thefago.github.io/passai"
-PAKET="pakete/e9390b5d810a8117/aisecconnect-0.2.0-py3-none-any.whl"
-PRUEFSUMME="e9390b5d810a81178486c32d0f25f2a62760ee83b064c10e5593e49f7c0e04a8"
+PAKET="pakete/36f40a8a54718197/aisecconnect-0.2.0-py3-none-any.whl"
+PRUEFSUMME="36f40a8a54718197b6c205fa74174aa87d3ef7c483d2115c552eec27bc66e80e"
 ART="dienst"
 ZIEL=/opt/aisec
 einrichten=einrichten
