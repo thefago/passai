@@ -48,6 +48,8 @@ Beide Skripte sagen am Ende, wie es weitergeht. Vorher ansehen: [tresor-server.s
 [verbinden.sh](verbinden.sh). Derselbe Befehl aktualisiert später; startet der neue Stand des Tresor-Servers
 nicht, läuft der alte weiter.
 
+Zum Nachlesen auf dem Tresor-Server: `man aisec`.
+
 ## Aufbau
 
 * `index.html`, `datenschutz.html` – reines HTML, keine Skripte, keine Cookies, strenge CSP.

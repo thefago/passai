@@ -11,7 +11,7 @@
 # „passai-tresor“, und ein Container startet damit. Von außen erreichbar ist ein einziger Port: SSH
 # für das Konto „ki“. Es hat keine Shell und darf nur zwei Ports von PassAI weiterleiten – die
 # Werkzeuge für KI-Programme und den Proxy für Befehle. Verwaltet wird nur von diesem Server aus,
-# mit dem Befehl „aisec“, den das Skript anlegt. Der Tresor liegt in /opt/passai-tresor/daten.
+# mit dem Befehl „aisec“, den das Skript samt Man-Page anlegt. Der Tresor liegt in /opt/passai-tresor/daten.
 #
 # Entfernen (der Tresor bleibt liegen):  … | sudo sh -s -- entfernen
 #
@@ -29,10 +29,11 @@ set -eu
 # du gemacht hast.
 {
 QUELLE="https://thefago.github.io/passai"
-PAKET="pakete/36f40a8a54718197/aisecconnect-0.2.0-py3-none-any.whl"
-PRUEFSUMME="36f40a8a54718197b6c205fa74174aa87d3ef7c483d2115c552eec27bc66e80e"
+PAKET="pakete/b552882549832126/aisecconnect-0.2.0-py3-none-any.whl"
+PRUEFSUMME="b552882549832126c1cec3edcfbb49ea749dbd22fe37d538a250dcc70f30ab2d"
 ZIEL=/opt/passai-tresor
 BEFEHL=/usr/local/bin/aisec
+MANPAGE=/usr/local/share/man/man1/aisec.1
 SPERRE=/run/passai-tresor.sperre
 NAME=passai-tresor
 BILD=passai-tresor
@@ -363,6 +364,392 @@ PASSAI_DATEI_ENDE
     chmod 755 "$1"
 }
 
+schreibe_manpage() {
+    cat >"$1" <<'PASSAI_DATEI_ENDE'
+.\" Man-Page zu „aisec“ auf dem Tresor-Server von SysGo.IT PassAI (Container passai-tresor).
+.\" Angelegt von tresor-server.sh; „tresor-server.sh entfernen“ nimmt sie wieder weg.
+.TH AISEC 1 "Dezember 2026" "SysGo.IT PassAI" "Tresor-Server"
+.nh
+.ad l
+.\" dasselbe für neuere Fassungen von groff: linksbündig, ohne Trennung
+.ds AD l
+.nr HY 0
+.SH NAME
+aisec \- Tresor für Zugangsdaten auf dem Tresor-Server verwalten
+.SH ÜBERSICHT
+.B sudo aisec
+.I Befehl
+.RI [ Angaben ]
+.br
+.B sudo aisec
+.I Befehl
+.B \-\-help
+.SH BESCHREIBUNG
+SysGo.IT PassAI bewahrt Zugangsdaten verschlüsselt auf. KI-Programme können sie verwenden, ohne sie im Klartext zu sehen.
+.PP
+Auf diesem Server läuft PassAI im Docker-Container
+.BR passai-tresor .
+.B aisec
+gibt deine Eingaben dorthin weiter. Verwaltet wird nur hier: Server mit KI-Programmen erreichen über SSH die freigegebenen Einträge, aber keine Verwaltung.
+.PP
+Passwörter fragt PassAI immer verdeckt ab. Schreib sie nie als Angabe in die Befehlszeile, sonst stehen sie im Verlauf deiner Shell.
+.SH BEGRIFFE
+.TP
+.B Tresor
+Die verschlüsselte Datei mit deinen Einträgen. Es kann mehrere geben, offen ist immer nur einer. KI-Programme erreichen nur den offenen.
+.TP
+.B Eintrag
+Ein Satz Zugangsdaten, zum Beispiel ein API-Schlüssel oder ein SSH-Zugang. Einträge liegen in Gruppen.
+.TP
+.B Freigabe
+Legt fest, welches KI-Programm welche Gruppen verwenden darf.
+.TP
+.B Fernzugang
+Legt fest, welcher Server sich mit diesem Tresor-Server verbinden darf. Ein KI-Programm auf einem anderen Server braucht beides: den Fernzugang seines Servers und eine Freigabe.
+.SH ERSTE SCHRITTE
+.SS "Neuen Tresor hier anlegen"
+.EX
+sudo aisec init
+sudo aisec gruppe anlegen Server
+sudo aisec eintrag anlegen \-\-gruppe Server
+.EE
+.PP
+Den Wiederherstellungsschlüssel zeigt PassAI nur einmal. Schreib ihn auf Papier. Ohne ihn kommst du nicht mehr an den Tresor, wenn du das Hauptpasswort vergisst.
+.SS "Tresor vom Handy oder PC über Google Drive holen"
+Leg den Tresor zuerst auf dem anderen Gerät auf Google Drive ab. Dann hier, ohne
+.BR init :
+.PP
+.EX
+sudo aisec drive anmelden
+sudo aisec drive holen
+.EE
+.PP
+Beim Anmelden zeigt PassAI eine Adresse. Öffne sie in einem Browser, auch auf einem anderen Gerät, und melde dich bei Google an. Danach bleibt der Browser bei einer Adresse stehen, die mit http://127.0.0.1 beginnt und nicht lädt. Das ist richtig so: Kopier die ganze Adresse und füg sie hier ein. Gib sie niemandem weiter.
+.PP
+Gibt es hier schon einen Tresor, holst du einen weiteren mit
+.BR "sudo aisec tresor hinzufuegen \-\-drive" .
+.SS "Server mit KI-Programmen verbinden"
+.IP 1. 4
+Hier den Verbindungscode zeigen. Er ist nicht geheim:
+.IP
+.EX
+sudo aisec fernzugang code
+.EE
+.IP 2. 4
+Auf dem anderen Server, im Konto der KI-Programme und ohne sudo:
+.IP
+.EX
+aisec fern einrichten \fIVerbindungscode\fR
+.EE
+.IP
+Vergleich die Zeilen, mit denen sich der Tresor-Server ausweist, mit denen aus Schritt 1.
+.IP 3. 4
+Hier den Schlüssel zulassen, den der andere Server zeigt, und eine Gruppe freigeben:
+.IP
+.EX
+sudo aisec fernzugang anlegen \-\-name \fIName\fR \e
+    \-\-schluessel '\fISchlüssel\fR' \-\-nur-von \fIAdresse\fR
+sudo aisec freigabe anlegen \-\-fuer claude-code \-\-gruppe Server
+.EE
+.IP
+.B \-\-nur-von
+lässt du weg, wenn der andere Server keine feste Adresse hat.
+.IP 4. 4
+Auf dem anderen Server fertig machen:
+.IP
+.EX
+aisec fern pruefen
+aisec fern adressen erlauben \fIWebadresse\fR
+aisec verbinden claude-code \-\-grant \fIKennung\fR
+.EE
+.IP
+Die Kennung zeigt hier
+.BR "sudo aisec freigabe liste" .
+Erlaube nur die Webadressen deiner Einträge.
+.SH ALLTAG
+.SS "Nach einem Neustart"
+Der Tresor ist dann gesperrt, KI-Programme bekommen nichts. Entsperren:
+.PP
+.EX
+sudo aisec status
+sudo aisec entsperren
+.EE
+.SS "Tresor länger offen halten"
+Der Tresor sperrt sich nach 15 Minuten ohne Verwendung, spätestens 4 Stunden nach deiner letzten Eingabe. Ändern oder ausschalten:
+.PP
+.EX
+sudo aisec einstellungen \-\-auto-sperre 60
+sudo aisec einstellungen \-\-auto-sperre 0
+.EE
+.PP
+Mit 0 bleibt er offen, bis du ihn sperrst oder der Server neu startet. Mit
+.B \-\-beim-start ja
+öffnet er sich nach einem Neustart von selbst. Dann liegt der Schlüssel dafür neben dem Tresor auf diesem Server: Wer hier root ist, kommt an deine Einträge.
+.SS "Etwas stimmt nicht: Zugang sofort beenden"
+.EX
+sudo aisec sperren
+.EE
+.PP
+Ab jetzt bekommt kein KI\-Programm mehr etwas. Zum Aufräumen fragt PassAI wieder nach dem Hauptpasswort und öffnet dabei den Tresor. Nimm deshalb zuerst dem Server den Zugang, das beendet auch offene Verbindungen:
+.PP
+.EX
+sudo aisec fernzugang entfernen \fIName\fR
+sudo aisec freigabe widerrufen \fIFreigabe\fR
+sudo aisec protokoll
+.EE
+.SS "Anfragen bestätigen"
+Einträge können verlangen, dass du jede Verwendung bestätigst
+.RB ( "eintrag anlegen \-\-bestaetigung ja" ).
+Offene Anfragen siehst du mit:
+.PP
+.EX
+sudo aisec anfragen \-\-warten
+.EE
+.SS "Mehrere Befehle nacheinander"
+.B sudo aisec konsole
+fragt einmal nach dem Hauptpasswort. Danach gibst du die Befehle ohne „sudo aisec“ ein.
+.SH BEFEHLE
+Alle Angaben zu einem Befehl zeigt
+.BR \-\-help ,
+zum Beispiel
+.BR "sudo aisec eintrag anlegen \-\-help" .
+Das ändert nichts.
+.SS "Tresor öffnen und schließen"
+.TP
+.B status
+Zeigen, ob der Tresor offen oder gesperrt ist.
+.TP
+\fBentsperren\fR [\fB\-\-tresor\fR \fIName\fR]
+Tresor mit dem Hauptpasswort öffnen.
+.TP
+.B sperren
+Tresor sofort schließen.
+.TP
+.B konsole
+Einmal anmelden, dann mehrere Befehle nacheinander.
+.SS "Tresore"
+.TP
+.B init
+Den ersten Tresor anlegen.
+.TP
+.B tresor liste
+Alle Tresore auf diesem Server zeigen.
+.TP
+\fBtresor waehlen\fR \fIName\fR
+Einen anderen Tresor wählen. Sperr den offenen zuerst.
+.TP
+\fBtresor anlegen\fR [\fB\-\-name\fR \fIName\fR]
+Weiteren Tresor anlegen.
+.TP
+\fBtresor hinzufuegen \-\-drive\fR | \fB\-\-datei\fR \fIDatei\fR
+Tresor von Google Drive oder aus einer Tresordatei dazunehmen.
+.TP
+\fBtresor umbenennen\fR \fIName\fR
+Dem offenen Tresor einen neuen Namen geben.
+.TP
+.B tresor entfernen
+Den offenen Tresor von diesem Server löschen. Eine Kopie auf Google Drive bleibt. Gibt es keine Kopie, sind seine Einträge verloren.
+.SS "Google Drive"
+.TP
+.B drive status
+Zeigen, wo der Tresor liegt und wann er zuletzt abgeglichen wurde.
+.TP
+.B drive anmelden
+Diesen Tresor bei einem Google-Konto anmelden.
+.TP
+.B drive holen
+Den ersten Tresor dieses Servers aus dem Google-Konto holen.
+.TP
+.B drive ablegen
+Den offenen Tresor in das Google-Konto legen.
+.TP
+.B drive trennen
+Den Tresor wieder nur auf diesem Server führen. Die Datei bei Google bleibt.
+.SS "Gruppen und Einträge"
+.TP
+.B gruppe liste
+Alle Gruppen zeigen.
+.TP
+\fBgruppe anlegen\fR \fIName\fR [\fB\-\-in\fR \fIGruppe\fR]
+Gruppe anlegen. Dazu gibt es
+.BR umbenennen ,
+.B verschieben
+und
+.BR loeschen .
+.TP
+\fBeintrag liste\fR [\fISuche\fR]
+Einträge zeigen oder suchen, ohne Werte.
+.TP
+\fBeintrag zeigen\fR \fIEintrag\fR
+Alles zu einem Eintrag zeigen außer den geheimen Werten.
+.TP
+\fBeintrag werte\fR \fIEintrag\fR
+Die geheimen Werte im Klartext zeigen. Fragt nach dem Hauptpasswort.
+.TP
+\fBeintrag anlegen\fR [\fIName\fR]
+Eintrag anlegen. Was fehlt, fragt PassAI ab; mit
+.B \-\-kurz
+nur das Nötige.
+.TP
+\fBeintrag aendern\fR \fIEintrag\fR
+Eintrag ändern. Nach einem neuen Passwort fragt
+.BR \-\-neuer-wert .
+.TP
+\fBeintrag verlauf\fR \fIEintrag\fR
+Einen früheren Wert zurückholen oder den Verlauf leeren.
+.TP
+\fBeintrag loeschen\fR \fIEintrag\fR
+In den Papierkorb legen.
+.TP
+\fBpapierkorb\fR \fBliste\fR | \fBzurueckholen\fR | \fBloeschen\fR | \fBleeren\fR
+Gelöschte Einträge zurückholen oder endgültig löschen.
+.SS "KI-Programme und andere Server"
+.TP
+.B freigabe liste
+Alle Freigaben mit ihrer Kennung zeigen.
+.TP
+\fBfreigabe anlegen \-\-fuer\fR \fIProgramm\fR \fB\-\-gruppe\fR \fIGruppe\fR
+Einem KI-Programm eine Gruppe freigeben. Programme:
+.BR claude-desktop ", " claude-code ", " codex ", " chatgpt-business ", " other .
+Mit
+.B \-\-ablauf
+.I JJJJ-MM-TT
+endet die Freigabe von selbst.
+.TP
+\fBfreigabe widerrufen\fR \fIFreigabe\fR
+Freigabe sofort ungültig machen.
+.B freigabe loeschen
+nimmt sie danach aus der Liste.
+.TP
+.B fernzugang code
+Verbindungscode für einen neuen Server zeigen.
+.TP
+.B fernzugang liste
+Zeigen, welche Server sich verbinden dürfen.
+.TP
+\fBfernzugang anlegen\fR
+Einem Server die Verbindung erlauben, siehe ERSTE SCHRITTE.
+.TP
+\fBfernzugang entfernen\fR \fIName\fR
+Einem Server den Zugang nehmen. Offene Verbindungen enden sofort.
+.TP
+\fBanfragen\fR [\fB\-\-warten\fR]
+Anfragen von KI-Programmen erlauben oder ablehnen.
+.SS "Überblick und Passwörter"
+.TP
+\fBprotokoll\fR [\fISuche\fR] [\fB\-\-anzahl\fR \fIZahl\fR]
+Zeigen, was wann verwendet wurde.
+.TP
+\fBbericht\fR [\fB\-\-lecks\fR]
+Schwache, mehrfach verwendete und alte Passwörter finden.
+.TP
+\fBpasswort\fR [\fB\-\-laenge\fR \fIZahl\fR | \fB\-\-woerter\fR \fIZahl\fR]
+Ein starkes Passwort oder eine Wortfolge erzeugen.
+.SS "Einstellungen und Schutz"
+.TP
+.B einstellungen
+Einstellungen des offenen Tresors zeigen und ändern.
+.TP
+.B hauptpasswort
+Hauptpasswort ändern. Andere Geräte, die diesen Tresor über Google Drive verwenden, sperren sich, bis du sie mit dem neuen entsperrst.
+.TP
+.B wiederherstellung
+Neuen Wiederherstellungsschlüssel erzeugen.
+.TP
+.B recover
+Hauptpasswort vergessen: mit dem Wiederherstellungsschlüssel ein neues setzen.
+.TP
+.B schluesseldatei einrichten
+Eine Schlüsseldatei als zweites Geheimnis neben dem Hauptpasswort verlangen.
+.SS "Sichern, importieren, exportieren"
+.TP
+.B sicherung liste
+Datensicherungen des Tresors zeigen.
+.TP
+\fBsicherung zurueckspielen\fR \fIName\fR
+Einen früheren Stand zurückholen.
+.TP
+\fBimportieren\fR \fIDatei\fR
+Datei von PassAI oder einem anderen Passwortmanager übernehmen.
+.TP
+\fBexportieren\fR [\fIDatei\fR]
+Gruppen in eine Datei schreiben. Je nach Format stehen Passwörter darin im Klartext.
+.PP
+Leg Dateien für Import, Export und
+.B tresor hinzufuegen \-\-datei
+in den Austausch-Ordner und nenn beim Befehl nur den Dateinamen. Lösch sie danach.
+.SH NUR FÜR DEN PC
+.B aisec \-\-help
+nennt auch Befehle, die du auf diesem Server nicht brauchst, darunter
+.BR agent ", " oeffnen ", " verknuepfung ", " tray ", " dienst ", " https ", " server ", " mcp ", " verbinden
+und
+.BR fern .
+Die letzten beiden verwendest du auf dem Server mit den KI-Programmen.
+.SH DATEIEN
+.TP
+.I /opt/passai-tresor/daten
+Tresor, Protokoll und Schlüssel dieses Servers. Nur für root, nicht von Hand ändern.
+.TP
+.I /opt/passai-tresor/austausch
+Austausch-Ordner für Import und Export.
+.TP
+.I /opt/passai-tresor/.env
+Adresse und Port des Tresor-Servers. Ändern kannst du beides, indem du das Einrichtungsskript mit der neuen Adresse ausführst.
+.SH WENN ETWAS NICHT KLAPPT
+.TP
+.B Läuft der Container?
+.EX
+sudo docker ps \-\-filter name=passai-tresor
+.EE
+In der Zeile sollte „healthy“ stehen.
+.TP
+.B Er startet nicht
+.EX
+sudo docker logs \-\-tail 20 passai-tresor
+.EE
+.TP
+.B Der andere Server kommt nicht durch
+Prüf dort mit
+.B aisec fern pruefen
+und sieh nach, ob eine Firewall den Port sperrt, normalerweise 47122 (TCP).
+.TP
+.B Umlaute fehlen auf dieser Seite
+.EX
+LC_ALL=C.UTF-8 man aisec
+.EE
+.SH AKTUALISIEREN UND ENTFERNEN
+Aktualisieren, danach einmal entsperren:
+.PP
+.EX
+curl -fsSL https://thefago.github.io/passai/tresor-server.sh | sudo sh
+.EE
+.PP
+Entfernen. Der Tresor bleibt verschlüsselt in /opt/passai-tresor/daten liegen:
+.PP
+.EX
+curl -fsSL https://thefago.github.io/passai/tresor-server.sh \e
+    | sudo sh -s \-\- entfernen
+.EE
+.SH SIEHE AUCH
+.BR docker (1),
+.BR ssh (1)
+PASSAI_DATEI_ENDE
+    chmod 644 "$1"
+}
+
+# Zum Nachlesen: man aisec. Eine fremde Seite gleichen Namens bleibt stehen, und ohne die Man-Page
+# läuft der Tresor-Server genauso – deshalb bricht hier nichts ab. Rückgabe 1: nicht angelegt.
+manpage_anlegen() {
+    if [ -e "$MANPAGE" ] || [ -L "$MANPAGE" ]; then
+        grep -q "$NAME" "$MANPAGE" 2>/dev/null || return 1
+    fi
+    # umask 077 gilt hier nicht: Nachlesen darf jeder
+    (umask 022 && mkdir -p "$(dirname "$MANPAGE")") 2>/dev/null || return 1
+    { schreibe_manpage "$MANPAGE.neu" && mv -f "$MANPAGE.neu" "$MANPAGE"; } 2>/dev/null && return 0
+    rm -f "$MANPAGE.neu"
+    return 1
+}
+
 # Eine Frage an den Tresor-Server selbst (aisec tresor-server …), als root im Container. Im Konto
 # des SSH-Dienstes liefe sie mit weniger Rechten – aber wer diesen Dienst übernommen hat, könnte
 # dann die Antwort fälschen, also auch den Verbindungscode. root liest dafür nur, was root selbst
@@ -651,6 +1038,10 @@ einrichten() {
     befehl_frei # noch einmal: Der Bau hat Minuten gedauert
     schreibe_befehl "$BEFEHL.neu"
     mv -f "$BEFEHL.neu" "$BEFEHL"
+    nachlesen="sudo aisec --help"
+    if manpage_anlegen && command -v man >/dev/null 2>&1; then
+        nachlesen="man aisec"
+    fi
 
     # Den Verbindungscode nennt der Tresor-Server selbst. Aus seinem Protokoll lesen wir ihn nie:
     # Dort steht auch, was fremde Rechner beim Verbinden mitschicken. Und er muss zu Adresse und
@@ -676,6 +1067,8 @@ Der Tresor-Server läuft mit dem neuen Stand. Der Tresor ist jetzt gesperrt, ent
 
 Verbindungscode (unverändert, solange Adresse und Port gleich bleiben):
   $code
+
+Alle Befehle zum Nachlesen: $nachlesen
 ENDE
         return 0
     fi
@@ -688,7 +1081,8 @@ Verbindungscode – er ist nicht geheim:
 
 So geht es weiter, hier auf diesem Server:
   1. sudo aisec init
-       Tresor anlegen und Hauptpasswort festlegen.
+       Tresor anlegen und Hauptpasswort festlegen. Liegt er schon auf Google Drive, holst du ihn
+       stattdessen: sudo aisec drive anmelden, danach sudo aisec drive holen
   2. sudo aisec eintrag anlegen
        Einträge speichern. Oder eine Datei übernehmen: sudo aisec importieren <Datei>
   3. Auf dem Server mit den KI-Programmen: aisec fern einrichten <Verbindungscode>
@@ -706,7 +1100,7 @@ Noch zu tun:
     sudo aisec einstellungen --auto-sperre 0
 
 Dateien für Import und Export legst du in $ZIEL/austausch – im Container ist das der
-aktuelle Ordner. Alle Befehle: sudo aisec --help
+aktuelle Ordner. Alle Befehle zum Nachlesen: $nachlesen
 ENDE
 }
 
@@ -722,6 +1116,9 @@ entfernen() {
     rm -f "$ZIEL/compose.yaml.bewiesen" "$ZIEL/.env.bewiesen"
     if [ -e "$BEFEHL" ] && grep -q "$NAME" "$BEFEHL" 2>/dev/null; then
         rm -f "$BEFEHL"
+    fi
+    if [ -e "$MANPAGE" ] && grep -q "$NAME" "$MANPAGE" 2>/dev/null; then
+        rm -f "$MANPAGE"
     fi
     echo "Der Tresor-Server ist entfernt. Deinen Tresor haben wir nicht gelöscht: Er liegt weiter verschlüsselt in $ZIEL/daten, lesbar nur für root. Brauchst du ihn nicht mehr, lösch den Ordner selbst."
 }
