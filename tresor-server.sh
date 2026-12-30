@@ -29,8 +29,8 @@ set -eu
 # du gemacht hast.
 {
 QUELLE="https://thefago.github.io/passai"
-PAKET="pakete/fab767147c106c22/aisecconnect-0.2.0-py3-none-any.whl"
-PRUEFSUMME="fab767147c106c22f500732a25402400cdb40967392f46e55debc76c390cd1c7"
+PAKET="pakete/eddb5c7f6878450f/aisecconnect-0.2.0-py3-none-any.whl"
+PRUEFSUMME="eddb5c7f6878450f72ad5374691a57e332aa359bef0eff84a427b5c2bf073b1d"
 ZIEL=/opt/passai-tresor
 BEFEHL=/usr/local/bin/aisec
 MANPAGE=/usr/local/share/man/man1/aisec.1
@@ -402,7 +402,10 @@ Die verschlüsselte Datei mit deinen Einträgen. Es kann mehrere geben, offen is
 Ein Satz Zugangsdaten, zum Beispiel ein API-Schlüssel oder ein SSH-Zugang. Einträge liegen in Gruppen.
 .TP
 .B Freigabe
-Legt fest, welches KI-Programm welche Gruppen verwenden darf.
+Legt fest, welches KI-Programm welche Gruppen verwenden darf. Vor jedem Zugriff fragt es nach deinem OK. Eine Gruppe kannst du auch ohne Rückfrage freigeben.
+.TP
+.B Freigabe-Code
+Neun Ziffern, mit denen du einem KI-Programm im Chat dein OK gibst. Der Code gilt fünf Minuten, einmal und nur für dieses Programm. Er ist kein Passwort und kein Anmeldecode: Codes deiner Bank oder eines Kontos gibst du nie in einen Chat ein.
 .TP
 .B Fernzugang
 Legt fest, welcher Server sich mit diesem Tresor-Server verbinden darf. Ein KI-Programm auf einem anderen Server braucht beides: den Fernzugang seines Servers und eine Freigabe.
@@ -444,7 +447,7 @@ aisec fern einrichten \fIVerbindungscode\fR
 .IP
 Vergleich die Zeilen, mit denen sich der Tresor-Server ausweist, mit denen aus Schritt 1.
 .IP 3. 4
-Hier den Schlüssel zulassen, den der andere Server zeigt, und eine Gruppe freigeben:
+Hier den Schlüssel zulassen, den der andere Server zeigt, und eine Gruppe freigeben, nur mit deinem OK:
 .IP
 .EX
 sudo aisec fernzugang anlegen \-\-name \fIName\fR \e
@@ -478,11 +481,13 @@ sudo aisec entsperren
 Der Tresor sperrt sich nach 15 Minuten ohne Verwendung, spätestens 4 Stunden nach deiner letzten Eingabe. Ändern oder ausschalten:
 .PP
 .EX
-sudo aisec einstellungen \-\-auto-sperre 60
-sudo aisec einstellungen \-\-auto-sperre 0
+sudo aisec einstellungen \-\-auto-sperre 60 \-\-nur-hier
+sudo aisec einstellungen \-\-auto-sperre 0 \-\-nur-hier
 .EE
 .PP
-Mit 0 bleibt er offen, bis du ihn sperrst oder der Server neu startet. Mit
+Mit 0 bleibt er offen, bis du ihn sperrst oder der Server neu startet. Ohne
+.B \-\-nur-hier
+gilt der Wert auf allen Geräten mit diesem Tresor, auch auf deinem Handy. Mit
 .B \-\-beim-start ja
 öffnet er sich nach einem Neustart von selbst. Dann liegt der Schlüssel dafür neben dem Tresor auf diesem Server: Wer hier root ist, kommt an deine Einträge.
 .SS "Etwas stimmt nicht: Zugang sofort beenden"
@@ -497,14 +502,23 @@ sudo aisec fernzugang entfernen \fIName\fR
 sudo aisec freigabe widerrufen \fIFreigabe\fR
 sudo aisec protokoll
 .EE
-.SS "Anfragen bestätigen"
-Einträge können verlangen, dass du jede Verwendung bestätigst
-.RB ( "eintrag anlegen \-\-bestaetigung ja" ).
-Offene Anfragen siehst du mit:
+.SS "Einem KI\-Programm dein OK geben"
+Braucht ein KI-Programm dein OK, bittet es dich im Chat um einen Freigabe-Code. Liegt der Tresor auf Google Drive, holst du ihn auf deinem Handy oder PC mit „Freigabe-Code holen“. Sonst hier:
+.PP
+.EX
+sudo aisec freigabe code
+.EE
+.PP
+Oder du beantwortest die Anfragen gleich hier. Lass dafür diesen Befehl in einem eigenen Fenster laufen, bis du ihn mit Strg+C beendest:
 .PP
 .EX
 sudo aisec anfragen \-\-warten
 .EE
+.PP
+Jedes Erlauben und jeder Code fragen nach dem Hauptpasswort. Dein OK gilt je nach Wahl einmal, 15 Minuten oder 1 Stunde, für diesen Chat des Programms und für die Einträge, die du dabei siehst.
+.PP
+Ein Eintrag kann zusätzlich verlangen, dass du jede einzelne Verwendung bestätigst
+.RB ( "eintrag anlegen \-\-bestaetigung ja" ).
 .SS "Mehrere Befehle nacheinander"
 .B sudo aisec konsole
 fragt einmal nach dem Hauptpasswort. Danach gibst du die Befehle ohne „sudo aisec“ ein.
@@ -606,15 +620,30 @@ Gelöschte Einträge zurückholen oder endgültig löschen.
 .SS "KI-Programme und andere Server"
 .TP
 .B freigabe liste
-Alle Freigaben mit ihrer Kennung zeigen.
+Alle Freigaben mit ihrer Kennung zeigen, dazu was gerade mit deinem OK gilt.
 .TP
 \fBfreigabe anlegen \-\-fuer\fR \fIProgramm\fR \fB\-\-gruppe\fR \fIGruppe\fR
-Einem KI-Programm eine Gruppe freigeben. Programme:
+Einem KI-Programm eine Gruppe freigeben, nur mit deinem OK. Programme:
 .BR claude-desktop ", " claude-code ", " codex ", " chatgpt-business ", " other .
 Mit
 .B \-\-ablauf
 .I JJJJ-MM-TT
-endet die Freigabe von selbst.
+nennst du den letzten Tag, an dem sie gilt. Mit
+.B \-\-ohne-rueckfrage
+.I Gruppe
+darf das Programm diese Gruppe jederzeit verwenden, solange der Tresor offen ist.
+.TP
+\fBfreigabe code\fR [\fIFreigabe\fR] [\fB\-\-eintrag\fR \fIName\fR | \fB\-\-gruppe\fR \fIGruppe\fR] [\fB\-\-dauer einmal\fR | \fB15min\fR | \fB1std\fR]
+Freigabe-Code holen, den du dem Programm in den Chat schreibst.
+.TP
+\fBfreigabe aendern\fR \fIFreigabe\fR
+Gruppen, Bezeichnung oder den letzten Tag ändern.
+.TP
+\fBfreigabe beenden\fR \fIFreigabe\fR
+Alle laufenden OKs und offenen Freigabe-Codes beenden. Die Freigabe bleibt.
+.TP
+\fBfreigabe codes-zulassen\fR \fIFreigabe\fR
+Nach drei falschen Codes wieder Codes annehmen.
 .TP
 \fBfreigabe widerrufen\fR \fIFreigabe\fR
 Freigabe sofort ungültig machen.
@@ -634,7 +663,9 @@ Einem Server die Verbindung erlauben, siehe ERSTE SCHRITTE.
 Einem Server den Zugang nehmen. Offene Verbindungen enden sofort.
 .TP
 \fBanfragen\fR [\fB\-\-warten\fR]
-Anfragen von KI-Programmen erlauben oder ablehnen.
+Anfragen von KI-Programmen erlauben oder ablehnen. Mit
+.B \-\-warten
+läuft der Befehl weiter und zeigt neue.
 .SS "Überblick und Passwörter"
 .TP
 \fBprotokoll\fR [\fISuche\fR] [\fB\-\-anzahl\fR \fIZahl\fR]
@@ -648,7 +679,9 @@ Ein starkes Passwort oder eine Wortfolge erzeugen.
 .SS "Einstellungen und Schutz"
 .TP
 .B einstellungen
-Einstellungen des offenen Tresors zeigen und ändern.
+Einstellungen des offenen Tresors zeigen und ändern. Einen eigenen Wert für die automatische Sperre nimmst du mit
+.B \-\-sperre-wie-alle
+wieder weg.
 .TP
 .B hauptpasswort
 Hauptpasswort ändern. Andere Geräte, die diesen Tresor über Google Drive verwenden, sperren sich, bis du sie mit dem neuen entsperrst.
@@ -1089,6 +1122,8 @@ So geht es weiter, hier auf diesem Server:
        Er zeigt einen Schlüssel und den Befehl, mit dem du ihn hier einträgst – und wie du
        dort die Webadressen erlaubst, an die Befehle Zugangsdaten schicken dürfen.
   4. sudo aisec freigabe anlegen --fuer claude-code --gruppe <Gruppe>
+       Das KI-Programm bittet dich dann vor jedem Zugriff um einen Freigabe-Code. Du holst ihn auf
+       deinem Handy oder PC, wenn dort derselbe Tresor liegt, oder hier: sudo aisec freigabe code
 
 Noch zu tun:
   - Port $port (TCP) in der Firewall für diesen Server freigeben, am besten nur für die Adresse
@@ -1096,8 +1131,8 @@ Noch zu tun:
     Anbieter wirkt davor.
   - Nach jedem Neustart ist der Tresor gesperrt: sudo aisec entsperren
   - Der Tresor sperrt sich von selbst: nach 15 Minuten ohne Verwendung, spätestens 4 Stunden nach
-    deiner letzten Eingabe. Sollen KI-Programme länger arbeiten können:
-    sudo aisec einstellungen --auto-sperre 0
+    deiner letzten Eingabe. Soll er auf diesem Server offen bleiben:
+    sudo aisec einstellungen --auto-sperre 0 --nur-hier
 
 Dateien für Import und Export legst du in $ZIEL/austausch – im Container ist das der
 aktuelle Ordner. Alle Befehle zum Nachlesen: $nachlesen
