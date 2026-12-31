@@ -29,8 +29,8 @@ set -eu
 # du gemacht hast.
 {
 QUELLE="https://thefago.github.io/passai"
-PAKET="pakete/08b5c3f933a95002/aisecconnect-0.2.0-py3-none-any.whl"
-PRUEFSUMME="08b5c3f933a95002e5dda51cc5353d29dbe8fcd0d837fadc1be64c6c10d12b7e"
+PAKET="pakete/6261fcf0adbd8e5a/aisecconnect-0.2.0-py3-none-any.whl"
+PRUEFSUMME="6261fcf0adbd8e5a694435da56d5cbcddfc5b0c1d0988b2b5fb117de503b35c6"
 ZIEL=/opt/passai-tresor
 BEFEHL=/usr/local/bin/aisec
 MANPAGE=/usr/local/share/man/man1/aisec.1
