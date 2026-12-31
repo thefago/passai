@@ -23,6 +23,7 @@
       <nav class="menue" aria-label="Hauptmenü">
         <a href="./#so-funktioniert-es">So funktioniert es</a>
         <a href="./#google-drive">Google Drive</a>
+        <a href="oeffnen.html">Datei öffnen</a>
         <a href="datenschutz.html" aria-current="page">Datenschutz</a>
       </nav>
     </div>
@@ -32,12 +33,13 @@
     <div class="wrap text">
       <p class="sg-etikett">Datenschutz</p>
       <h1>Datenschutzerklärung für SysGo.IT PassAI</h1>
-      <p class="neben">Stand: 23.12.2026</p>
+      <p class="neben">Stand: 31.12.2026</p>
 
       <h2>Kurz gesagt</h2>
       <ul class="sg-liste">
         <li>PassAI ist ein Programm, das auf deinem Computer läuft. Deine Zugangsdaten bleiben verschlüsselt bei dir.</li>
-        <li>SysGo.IT betreibt keinen Server für PassAI und bekommt keine Daten von dir – weder Zugangsdaten noch Protokolle noch Daten aus Google.</li>
+        <li>SysGo.IT bekommt weder Zugangsdaten noch Protokolle noch Daten aus Google von dir.</li>
+        <li>Einen einzigen Dienst betreiben wir selbst: das Zeitschloss. PassAI fragt es nur, wenn jemand Zugangsdaten weitergibt oder eine solche Datei öffnet. Was es dabei erfährt, steht unten.</li>
         <li>Google Drive verwendet PassAI nur, wenn du es einschaltest. Dann sieht PassAI dort nur die Dateien, die es selbst angelegt hat.</li>
       </ul>
 
@@ -52,7 +54,7 @@
         <li>Datensicherungen (Backups) des Tresors.</li>
         <li>Im Schlüsselbund von Windows oder Linux: die Zugangsschlüssel der Freigaben und, wenn du es einschaltest, einen Geräteschlüssel und den Anmeldeschlüssel für Google Drive.</li>
       </ul>
-      <p>Diese Daten verlassen deinen Computer nicht, außer du schaltest Google Drive ein oder gibst einen Export selbst weiter.</p>
+      <p>Diese Daten verlassen deinen Computer nicht, außer du schaltest Google Drive ein, gibst Einträge weiter oder verschickst selbst einen Export.</p>
 
       <h2>Google Drive</h2>
       <p>Wenn du den Tresor auf Google Drive ablegst, meldest du dich in deinem Browser bei Google an und erlaubst PassAI den Zugriff. Dabei gilt:</p>
@@ -65,19 +67,32 @@
       </ul>
       <p>Die Nutzung und Weitergabe von Informationen, die PassAI über Google-APIs erhält, hält sich an die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).</p>
 
+      <h2 id="zeitschloss">Zugangsdaten weitergeben: das Zeitschloss</h2>
+      <p>Wer mit PassAI Zugangsdaten weitergibt, legt fest, von wann bis wann und wie oft sich die Datei öffnen lässt. Darüber wacht das Zeitschloss, ein Dienst von SysGo.IT unter der Webadresse zeitschloss.sysgo.it. Deshalb gibt es bei jedem Erstellen und bei jedem Öffnen eine Anfrage dorthin, aus PassAI oder aus dem Browser des Empfängers. Dabei gilt:</p>
+      <ul class="sg-liste">
+        <li><strong>Welche Daten:</strong> deine IP-Adresse, der Zeitpunkt der Anfrage und was dein Browser oder PassAI über sich mitschickt. Beim Öffnen kommen Angaben aus der Datei dazu: Gültigkeit, erlaubte Öffnungen, eine zufällige Kennung und ein Prüfwert, an dem das Zeitschloss das richtige Passwort erkennt.</li>
+        <li><strong>Welche nicht:</strong> die Datei, das Passwort, die Zugangsdaten und die Namen von Einträgen, Absender oder Empfänger.</li>
+        <li><strong>Was das Zeitschloss speichert:</strong> Ist die Zahl der Öffnungen begrenzt, merkt es sich zu der zufälligen Kennung, wann die Datei geöffnet wurde und bis wann sie gilt, dazu je Öffnung eine Zufallszahl. Spätestens einen Tag nach dem Ende der Gültigkeit löscht es das; in der Datensicherung unseres Anbieters bleibt es bis zu 30 Tage länger. Deine IP-Adresse speichert das Zeitschloss nicht, sie dient ihm nur dazu, massenhafte Anfragen zu bremsen.</li>
+        <li><strong>Was unser Anbieter festhält:</strong> Das Zeitschloss läuft bei Cloudflare. Dort bleibt ein Teil aller Anfragen 31 Tage lang festgehalten, mit IP-Adresse, Zeitpunkt und Angaben zum Browser. Wir können ihn ansehen und nutzen ihn nur, um Störungen und Missbrauch zu erkennen.</li>
+        <li><strong>Wozu:</strong> nur damit eine Datei nicht länger und nicht öfter aufgeht als vereinbart. Daran haben wir und der Absender ein berechtigtes Interesse (Art. 6 Abs. 1 Buchstabe f DSGVO).</li>
+        <li><strong>Wer sie bekommt:</strong> Wer Datei und Passwort hat, auch der Absender, erfährt beim Öffnen, wann sie zuletzt geöffnet wurde. Cloudflare verarbeitet die Anfragen in unserem Auftrag. Was das Zeitschloss sich merkt, liegt in der Europäischen Union; die Verbindung und die festgehaltenen Anfragen können über Standorte außerhalb laufen. Dazu gilt die <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</li>
+      </ul>
+      <p>Die Seite <a href="oeffnen.html">„Weitergegebene Datei öffnen“</a> entschlüsselt in deinem Browser. Datei, Passwort und Zugangsdaten verlassen ihn nicht.</p>
+
       <h2>Zugriff beenden und Daten löschen</h2>
       <ul class="sg-liste">
         <li>In PassAI unter „Einstellungen → Speicherort → Wieder nur auf diesem Computer“: PassAI holt den neuesten Stand auf deinen Computer und gibt die Anmeldung bei Google zurück.</li>
         <li>In deinem Google-Konto unter <a href="https://myaccount.google.com/connections">Verbindungen zu Drittanbieter-Apps und -Diensten</a> entziehst du PassAI den Zugriff.</li>
         <li>Den Ordner „SysGo.IT PassAI“ löschst du in Google Drive wie jeden anderen Ordner.</li>
         <li>Auf deinem Computer löschst du den Datenordner von PassAI.</li>
+        <li>Was das Zeitschloss sich zu einer Datei merkt, löscht es von selbst.</li>
       </ul>
 
       <h2>Diese Webseite</h2>
       <p>Die Seite liegt bei GitHub Pages. Beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse; dazu gilt die <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>. Wir setzen keine Cookies, keine Analyse und keine Schriften von fremden Servern ein.</p>
 
       <h2>Deine Rechte</h2>
-      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Da SysGo.IT über PassAI keine Daten von dir erhält, liegen bei uns in der Regel keine Daten vor, die wir dir zeigen oder löschen könnten. Schreib uns trotzdem gern – die Adresse steht oben.</p>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Vom Zeitschloss liegt bei uns nur, was oben steht, und nur für kurze Zeit. Sonst erhält SysGo.IT über PassAI keine Daten von dir, deshalb liegt bei uns in der Regel nichts vor, was wir dir zeigen oder löschen könnten. Schreib uns trotzdem gern – die Adresse steht oben.</p>
     </div>
   </main>
 

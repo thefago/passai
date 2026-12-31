@@ -1,9 +1,10 @@
 # SysGo.IT PassAI – Webseite
 
-Startseite und Datenschutzerklärung von SysGo.IT PassAI, veröffentlicht mit GitHub Pages:
+Startseite, Datenschutzerklärung und Öffnen-Seite von SysGo.IT PassAI, veröffentlicht mit GitHub Pages:
 
 * Startseite: <https://thefago.github.io/passai/>
 * Datenschutzerklärung: <https://thefago.github.io/passai/datenschutz.html>
+* Weitergegebene Datei öffnen: <https://thefago.github.io/passai/oeffnen>
 
 Diese Adressen stehen bei Google auf der Zustimmungsseite (Google Auth Platform → Branding).
 
@@ -58,8 +59,10 @@ Zum Nachlesen auf dem Tresor-Server: `man aisec`.
 * `assets/style.css` – Grundstile aus den Markenvorgaben, Abschnitt 10.4.
 * Logo, Favicon und App-Kachel unverändert aus dem Programm übernommen.
 
-* `installieren.sh`, `verbinden.sh`, `tresor-server.sh`, `pakete/` – erzeugt aus dem Repository von PassAI,
-  nicht von Hand ändern.
+* `installieren.sh`, `verbinden.sh`, `tresor-server.sh`, `oeffnen.html`, `pakete/` – erzeugt aus dem Repository
+  von PassAI, nicht von Hand ändern.
+* `oeffnen.html` – entschlüsselt Dateien, die jemand mit PassAI weitergegeben hat, im Browser. Die einzige Seite
+  mit einem Skript; sie spricht nur mit dem Zeitschloss (`zeitschloss.sysgo.it`).
 
 ## Ändern
 

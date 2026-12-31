@@ -29,8 +29,8 @@ set -eu
 # du gemacht hast.
 {
 QUELLE="https://thefago.github.io/passai"
-PAKET="pakete/0aae076d35c7d8a3/aisecconnect-0.2.0-py3-none-any.whl"
-PRUEFSUMME="0aae076d35c7d8a36cafd445efe24142a2b2e1fc4ca5f89534536ea986db5a9a"
+PAKET="pakete/08b5c3f933a95002/aisecconnect-0.2.0-py3-none-any.whl"
+PRUEFSUMME="08b5c3f933a95002e5dda51cc5353d29dbe8fcd0d837fadc1be64c6c10d12b7e"
 ZIEL=/opt/passai-tresor
 BEFEHL=/usr/local/bin/aisec
 MANPAGE=/usr/local/share/man/man1/aisec.1
@@ -452,11 +452,20 @@ Hier den Schlüssel zulassen, den der andere Server zeigt, und eine Gruppe freig
 .EX
 sudo aisec fernzugang anlegen \-\-name \fIName\fR \e
     \-\-schluessel '\fISchlüssel\fR' \-\-nur-von \fIAdresse\fR
-sudo aisec freigabe anlegen \-\-fuer claude-code \-\-gruppe Server
+sudo aisec freigabe anlegen \-\-fuer claude-code \-\-fuer codex \e
+    \-\-gruppe Server
 .EE
 .IP
 .B \-\-nur-von
 lässt du weg, wenn der andere Server keine feste Adresse hat.
+.IP
+Jedes
+.B \-\-fuer
+legt eine eigene Freigabe an, mit eigener Kennung und eigenem Zugangsschlüssel. Lass weg, was du nicht verwendest. Bei
+.B \-\-gruppe
+steht die Gruppe im Tresor, in der die Zugangsdaten für die KI-Programme liegen, Untergruppen gehören dazu. Alle Namen zeigt
+.BR "sudo aisec gruppe liste" .
+Namen mit Leerzeichen setzt du in Anführungszeichen.
 .IP 4. 4
 Auf dem anderen Server fertig machen:
 .IP
@@ -464,9 +473,10 @@ Auf dem anderen Server fertig machen:
 aisec fern pruefen
 aisec fern adressen erlauben \fIWebadresse\fR
 aisec verbinden claude-code \-\-grant \fIKennung\fR
+aisec verbinden codex \-\-grant \fIKennung\fR
 .EE
 .IP
-Die Kennung zeigt hier
+Jedes Programm verbindest du mit der Kennung seiner eigenen Freigabe. Du findest sie hier mit
 .BR "sudo aisec freigabe liste" .
 Erlaube nur die Webadressen deiner Einträge.
 .SH ALLTAG
@@ -519,6 +529,18 @@ Jedes Erlauben und jeder Code fragen nach dem Hauptpasswort. Dein OK gilt je nac
 .PP
 Ein Eintrag kann zusätzlich verlangen, dass du jede einzelne Verwendung bestätigst
 .RB ( "eintrag anlegen \-\-bestaetigung ja" ).
+.SS "Zugangsdaten an jemanden weitergeben"
+.EX
+sudo aisec weitergeben \fIEintrag\fR
+.EE
+.PP
+PassAI legt eine verschlüsselte Datei in den Austausch-Ordner und zeigt danach das Passwort dazu, nur einmal. Der Empfänger öffnet die Datei in seinem Browser oder in PassAI, ohne weitere Angaben einmal in den nächsten sieben Tagen. Schick ihm die Datei und sag ihm das Passwort auf einem anderen Weg, am sichersten am Telefon.
+.PP
+Was der Empfänger einmal gelesen hat, holst du nicht zurück. Braucht er den Zugang nicht mehr, ändere das Passwort beim Dienst.
+.B sudo aisec bericht
+erinnert dich daran, sobald die Zeit um ist.
+.PP
+Bequemer geht das Weitergeben am Handy oder PC, wenn dort derselbe Tresor liegt.
 .SS "Mehrere Befehle nacheinander"
 .B sudo aisec konsole
 fragt einmal nach dem Hauptpasswort. Danach gibst du die Befehle ohne „sudo aisec“ ein.
@@ -625,6 +647,7 @@ Alle Freigaben mit ihrer Kennung zeigen, dazu was gerade mit deinem OK gilt.
 \fBfreigabe anlegen \-\-fuer\fR \fIProgramm\fR \fB\-\-gruppe\fR \fIGruppe\fR
 Einem KI-Programm eine Gruppe freigeben, nur mit deinem OK. Programme:
 .BR claude-desktop ", " claude-code ", " codex ", " chatgpt-business ", " other .
+Beide Angaben gehen mehrfach; jedes Programm bekommt seine eigene Freigabe.
 Mit
 .B \-\-ablauf
 .I JJJJ-MM-TT
@@ -672,7 +695,9 @@ läuft der Befehl weiter und zeigt neue.
 Zeigen, was wann verwendet wurde.
 .TP
 \fBbericht\fR [\fB\-\-lecks\fR]
-Schwache, mehrfach verwendete und alte Passwörter finden.
+Schwache, mehrfach verwendete und alte Passwörter finden, dazu Zugangsdaten, die du weitergegeben hast. Braucht ein Empfänger seinen Zugang weiter, hört die Erinnerung auf mit
+.B \-\-nicht-erinnern
+.IR Eintrag .
 .TP
 \fBpasswort\fR [\fB\-\-laenge\fR \fIZahl\fR | \fB\-\-woerter\fR \fIZahl\fR]
 Ein starkes Passwort oder eine Wortfolge erzeugen.
@@ -694,7 +719,7 @@ Hauptpasswort vergessen: mit dem Wiederherstellungsschlüssel ein neues setzen.
 .TP
 .B schluesseldatei einrichten
 Eine Schlüsseldatei als zweites Geheimnis neben dem Hauptpasswort verlangen.
-.SS "Sichern, importieren, exportieren"
+.SS "Sichern, importieren, exportieren, weitergeben"
 .TP
 .B sicherung liste
 Datensicherungen des Tresors zeigen.
@@ -703,14 +728,38 @@ Datensicherungen des Tresors zeigen.
 Einen früheren Stand zurückholen.
 .TP
 \fBimportieren\fR \fIDatei\fR
-Datei von PassAI oder einem anderen Passwortmanager übernehmen.
+Datei von PassAI oder einem anderen Passwortmanager übernehmen, auch eine, die dir jemand weitergegeben hat.
 .TP
 \fBexportieren\fR [\fIDatei\fR]
 Gruppen in eine Datei schreiben. Je nach Format stehen Passwörter darin im Klartext.
+.TP
+\fBweitergeben\fR [\fIEintrag\fR ...] [\fB\-\-gruppe\fR \fIGruppe\fR] [\fB\-\-neu\fR]
+Einträge als verschlüsselte Datei für jemand anderen speichern. Mit
+.B \-\-neu
+fragt PassAI nach einem Eintrag, der nur in diese Datei kommt.
+.IP
+Wie oft sich die Datei öffnen lässt, sagt
+.B \-\-oeffnungen
+.IR Anzahl :
+1 bis 5, mit 0 beliebig oft. Wie lange, sagt
+.B \-\-tage
+.I Anzahl
+(1 bis 14) oder
+.B \-\-bis
+.IR JJJJ-MM-TT ,
+ab wann
+.B \-\-von
+.IR JJJJ-MM-TT .
+Eine Uhrzeit gehört mit in Anführungszeichen, zum Beispiel "2027-01-05 18:00". Dieser Server rechnet in Weltzeit (UTC): In Mitteleuropa ist es im Winter eine Stunde später, im Sommer zwei.
+.IP
+Notizen, weitere Felder, Gruppennamen und der Schlüssel für Einmalcodes gehen nur auf Wunsch mit:
+.BR "\-\-mit notizen" ", " felder ", " gruppen " oder " einmalcode .
+Sperrt ein Mailprogramm HTML-Dateien, hilft
+.BR \-\-nur-daten .
 .PP
-Leg Dateien für Import, Export und
+Dateien für Import, Export, Weitergeben und
 .B tresor hinzufuegen \-\-datei
-in den Austausch-Ordner und nenn beim Befehl nur den Dateinamen. Lösch sie danach.
+liegen im Austausch-Ordner. Nenn beim Befehl nur den Dateinamen und lösch sie danach.
 .SH NUR FÜR DEN PC
 .B aisec \-\-help
 nennt auch Befehle, die du auf diesem Server nicht brauchst, darunter
@@ -724,7 +773,7 @@ Die letzten beiden verwendest du auf dem Server mit den KI-Programmen.
 Tresor, Protokoll und Schlüssel dieses Servers. Nur für root, nicht von Hand ändern.
 .TP
 .I /opt/passai-tresor/austausch
-Austausch-Ordner für Import und Export.
+Austausch-Ordner für Import, Export und Weitergeben.
 .TP
 .I /opt/passai-tresor/.env
 Adresse und Port des Tresor-Servers. Ändern kannst du beides, indem du das Einrichtungsskript mit der neuen Adresse ausführst.
@@ -1121,7 +1170,9 @@ So geht es weiter, hier auf diesem Server:
   3. Auf dem Server mit den KI-Programmen: aisec fern einrichten <Verbindungscode>
        Er zeigt einen Schlüssel und den Befehl, mit dem du ihn hier einträgst – und wie du
        dort die Webadressen erlaubst, an die Befehle Zugangsdaten schicken dürfen.
-  4. sudo aisec freigabe anlegen --fuer claude-code --gruppe <Gruppe>
+  4. sudo aisec freigabe anlegen --fuer claude-code --fuer codex --gruppe <Gruppe>
+       Lass weg, was du nicht verwendest; jedes Programm bekommt seine eigene Freigabe. <Gruppe>
+       ist die Gruppe im Tresor mit den Zugangsdaten für sie. Alle zeigt: sudo aisec gruppe liste
        Das KI-Programm bittet dich dann vor jedem Zugriff um einen Freigabe-Code. Du holst ihn auf
        deinem Handy oder PC, wenn dort derselbe Tresor liegt, oder hier: sudo aisec freigabe code
 
